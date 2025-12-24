@@ -41,7 +41,7 @@ class Models:
 # Mapping of providers to their default models
 _PROVIDER_MODELS = {
     Provider.OLLAMA: (Models.llama, "Ollama (local)"),
-    Provider.GEMINI: (Models.gemini_flash, "Gemini 2.5 Flash"),
+    Provider.GEMINI: (Models.gemini_flash_lite, "Gemini 2.5 Flash Lite"),  # Using lite to avoid quota issues
     Provider.OPENAI: (Models.gpt_4o_mini, "OpenAI GPT-4o-mini"),
     Provider.ANTHROPIC: (Models.claude_haiku, "Claude Haiku"),
 }

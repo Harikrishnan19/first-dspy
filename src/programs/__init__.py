@@ -2,8 +2,8 @@
 from .qa_bot import QABot
 from .qa_pipeline import QAPipeline
 from .math_agent import MathAgent
-from .document_validating_agent import DocumentValidatingAgent
+from .document_validation_agent import DocumentValidationAgent
 
-__all__ = ["QABot", "QAPipeline", "MathAgent", "DocumentValidatingAgent"]
+__all__ = ["QABot", "QAPipeline", "MathAgent", "DocumentValidationAgent"]
 
 

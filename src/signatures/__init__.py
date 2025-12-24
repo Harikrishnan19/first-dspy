@@ -2,7 +2,7 @@
 from .qa import BasicQA, DetailedQA
 from .qa_pipeline import ClarifyQuestion, AnswerQuestion, VerifyAnswer
 from .validation_rules import ValidationRulesSignature
-from .document_validating import DocumentValidationSignature
+from .document_validation_agent import DocumentValidationSignature
 
 __all__ = [
     "BasicQA", 

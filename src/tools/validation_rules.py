@@ -34,5 +34,12 @@ def get_validation_rules(document_type: str) -> str:
             }
         ]'
     """
-    result = _rules_generator(document_type=document_type)
-    return result.fields_to_check
+    print(f"[DEBUG] get_validation_rules: START - document_type={document_type}")
+    print(f"[DEBUG] get_validation_rules: Calling LLM to generate validation rules...")
+    try:
+        result = _rules_generator(document_type=document_type)
+        print(f"[DEBUG] get_validation_rules: SUCCESS - Got rules from LLM")
+        return result.fields_to_check
+    except Exception as e:
+        print(f"[DEBUG] get_validation_rules: ERROR - {type(e).__name__}: {e}")
+        raise
