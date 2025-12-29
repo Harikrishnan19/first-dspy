@@ -11,10 +11,9 @@ async def _fetch_loan_data_async(application_id: str) -> dict:
     # Mock async operation - simulates database/API delay
     await asyncio.sleep(0.1)  # Simulate network latency
     
-    # Find loan in LOAN_DATA
-    for loan in LOAN_DATA:
-        if loan.get("id") == application_id:
-            return loan
+    # LOAN_DATA is a single dict, check if ID matches
+    if LOAN_DATA.get("id") == application_id:
+        return LOAN_DATA
     
     raise ValueError(f"Loan application not found: {application_id}")
 
@@ -26,13 +25,13 @@ def fetch_loan_data(application_id: str) -> str:
     Internally runs async operation and waits for response.
     
     Args:
-        application_id: The loan application ID (e.g., "LOAN-2024-001").
+        application_id: The loan application ID (e.g., "c7d3f8a1-2e4b-4f9c-a6d8-1b3e5f7a9c2d").
         
     Returns:
-        JSON string with loan data.
+        JSON string with loan data including parties, income, employment, and documents.
         
     Example:
-        fetch_loan_data("LOAN-2024-001") → '{"applicant_name": "John Smith", ...}'
+        fetch_loan_data("c7d3f8a1-2e4b-4f9c-a6d8-1b3e5f7a9c2d") → '{"id": "...", "parties": [...], ...}'
     """
     print(f"[DEBUG] fetch_loan_data: START - application_id={application_id}")
     try:

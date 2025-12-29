@@ -34,9 +34,11 @@ def main():
     try:
         # Test validation
         result = agent.validate(
-            application_id="LOAN-2024-001",
-            document_path="temp/w2_fake.pdf",
-            expected_type="w2"
+            application_id="c7d3f8a1-2e4b-4f9c-a6d8-1b3e5f7a9c2d",
+            party_id="party-nelson-002-coborrower",
+            document_path="temp/Nelson_Sebastian_2024W2.pdf",
+            expected_document_type="w2",
+            document_context={"taxReturnYear": "2024"}
         )
         
         print("\n" + "=" * 50)
